@@ -1,0 +1,12 @@
+# Chance that a mob which spawns wearing armor gets trims on it. 0.3 = 30%.
+trim-chance: 0.3
+
+# If true, every piece on a mob gets the same trim. If false, each piece is random.
+matching-set: true
+
+# Whether mobs from spawners and trial spawners can have trims.
+include-spawners: true
+
+# Trims that are never used, for example [silence, ward] or [netherite].
+excluded-patterns: []
+excluded-materials: []

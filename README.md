@@ -1,0 +1,37 @@
+# TrimmedMobs
+
+A Paper plugin that lets zombies, skeletons and other mobs spawn with armor trims.
+
+## How it works
+
+When a mob spawns wearing armor, it has a chance to get trims on it. Mobs without armor are not changed, and mobs do not get extra armor. If a mob drops a trimmed piece, players can keep it.
+
+Trims are read from the server, so ones added by updates and data packs work too. Mobs created by commands or other plugins are left alone.
+
+## Requirements
+
+- Paper 1.21.4 or newer (tested on 1.21.4, 26.3 and 26.4.1)
+- Java 21 for Paper 1.21, or Java 25 for Paper 26
+
+## Install
+
+1. Copy `TrimmedMobs-1.0.0.jar` into your server's `plugins` folder.
+2. Restart the server.
+
+To build it yourself, run `mvn package`. The jar is created in `target`.
+
+## Configuration
+
+Edit `plugins/TrimmedMobs/config.yml`, then restart the server:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `trim-chance` | `0.3` | Chance that an armored mob gets trims. `0.3` is 30%. |
+| `matching-set` | `true` | Gives every piece on a mob the same trim. |
+| `include-spawners` | `true` | Whether mobs from spawners and trial spawners can have trims. |
+| `excluded-patterns` | none | Patterns that are never used, for example `[silence, ward]`. |
+| `excluded-materials` | none | Materials that are never used, for example `[netherite]`. |
+
+## License
+
+[MIT](LICENSE)
