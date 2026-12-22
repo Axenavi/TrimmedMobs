@@ -1,4 +1,8 @@
+<img src="assets/icon.png" width="128" alt="">
+
 # TrimmedMobs
+
+[![Build](https://github.com/Axenavi/TrimmedMobs/actions/workflows/build.yml/badge.svg)](https://github.com/Axenavi/TrimmedMobs/actions/workflows/build.yml)
 
 A Paper plugin that lets zombies, skeletons and other mobs spawn with armor trims.
 
@@ -15,11 +19,11 @@ Trims are read from the server, so ones added by updates and data packs work too
 
 ## Install
 
-1. Download `TrimmedMobs-1.0.0.jar` from the [latest release](https://github.com/Axenavi/TrimmedMobs/releases/latest).
+1. Download the `TrimmedMobs` jar from the [latest release](https://github.com/Axenavi/TrimmedMobs/releases/latest).
 2. Copy it into your server's `plugins` folder.
 3. Restart the server.
 
-To build it yourself, run `mvn package`. The jar is created in `target`.
+To build and test it yourself, run `mvn package`. The jar is created in `target`.
 
 ## Configuration
 
@@ -32,6 +36,11 @@ Edit `plugins/TrimmedMobs/config.yml`, then restart the server:
 | `include-spawners` | `true` | Whether mobs from spawners and trial spawners can have trims. |
 | `excluded-patterns` | none | Patterns that are never used, for example `[silence, ward]`. |
 | `excluded-materials` | none | Materials that are never used, for example `[netherite]`. |
+| `check-for-updates` | `true` | Looks for a newer version when the server starts. |
+
+## Update notices
+
+On startup, the plugin looks at this repository's latest release page. If there is a newer version, it says so in the console and to players with `trimmedmobs.update` (operators by default). It never downloads anything.
 
 ## License
 
