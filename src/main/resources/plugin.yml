@@ -1,7 +1,11 @@
 name: TrimmedMobs
-version: 1.0.0
+version: '${project.version}'
 main: com.axena.trimmedmobs.TrimmedMobs
 api-version: '1.21.4'
 author: Axey
 description: Lets mobs spawn with armor trims on their armor
 website: https://github.com/Axenavi/TrimmedMobs
+permissions:
+  trimmedmobs.update:
+    description: Be told about new versions
+    default: op

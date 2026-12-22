@@ -41,6 +41,11 @@ public class TrimmedMobs extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        if (getConfig().getBoolean("check-for-updates", true)) {
+            UpdateCheck updates = new UpdateCheck(this, "Axenavi/TrimmedMobs", "trimmedmobs.update");
+            Bukkit.getPluginManager().registerEvents(updates, this);
+            updates.start();
+        }
         trimChance = getConfig().getDouble("trim-chance", 0.3);
         matchingSet = getConfig().getBoolean("matching-set", true);
         includeSpawners = getConfig().getBoolean("include-spawners", true);

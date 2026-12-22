@@ -10,3 +10,6 @@ include-spawners: true
 # Trims that are never used, for example [silence, ward] or [netherite].
 excluded-patterns: []
 excluded-materials: []
+
+# Look for a newer version when the server starts, and tell admins about it.
+check-for-updates: true
