@@ -2,6 +2,7 @@ package com.axena.trimmedmobs;
 
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.Keyed;
 import org.bukkit.NamespacedKey;
@@ -28,6 +29,8 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class TrimmedMobs extends JavaPlugin implements Listener {
 
+    private static final int BSTATS_ID = 36211;
+
     private static final EquipmentSlot[] ARMOR_SLOTS = {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
     };
@@ -41,6 +44,7 @@ public class TrimmedMobs extends JavaPlugin implements Listener {
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        new Metrics(this, BSTATS_ID);
         if (getConfig().getBoolean("check-for-updates", true)) {
             UpdateCheck updates = new UpdateCheck(this, "Axenavi/TrimmedMobs", "trimmedmobs.update");
             Bukkit.getPluginManager().registerEvents(updates, this);
