@@ -35,6 +35,7 @@ public class TrimmedMobs extends JavaPlugin implements Listener {
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
     };
 
+    private UpdateCheck updates;
     private double trimChance;
     private boolean matchingSet;
     private boolean includeSpawners;
@@ -45,11 +46,14 @@ public class TrimmedMobs extends JavaPlugin implements Listener {
     public void onEnable() {
         saveDefaultConfig();
         new Metrics(this, BSTATS_ID);
-        if (getConfig().getBoolean("check-for-updates", true)) {
-            UpdateCheck updates = new UpdateCheck(this, "Axenavi/TrimmedMobs", "trimmedmobs.update");
-            Bukkit.getPluginManager().registerEvents(updates, this);
-            updates.start();
-        }
+        updates = new UpdateCheck(this, "Axenavi/TrimmedMobs", "trimmedmobs.update");
+        Bukkit.getPluginManager().registerEvents(updates, this);
+        loadSettings();
+        getCommand("trimmedmobs").setExecutor(new ReloadCommand(this, this::loadSettings));
+        Bukkit.getPluginManager().registerEvents(this, this);
+    }
+
+    private void loadSettings() {
         trimChance = getConfig().getDouble("trim-chance", 0.3);
         matchingSet = getConfig().getBoolean("matching-set", true);
         includeSpawners = getConfig().getBoolean("include-spawners", true);
@@ -59,9 +63,8 @@ public class TrimmedMobs extends JavaPlugin implements Listener {
         materials = load(RegistryAccess.registryAccess().getRegistry(RegistryKey.TRIM_MATERIAL), "excluded-materials");
         if (patterns.isEmpty() || materials.isEmpty()) {
             getLogger().warning("Every trim pattern or material is excluded, so no mob will have trims.");
-            return;
         }
-        Bukkit.getPluginManager().registerEvents(this, this);
+        updates.setEnabled(getConfig().getBoolean("check-for-updates", true));
     }
 
     private <T extends Keyed> List<T> load(Registry<T> registry, String excludedPath) {
@@ -79,6 +82,8 @@ public class TrimmedMobs extends JavaPlugin implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent event) {
+        if (patterns.isEmpty() || materials.isEmpty()) return;
+
         SpawnReason reason = event.getSpawnReason();
         // Mobs made by commands and other plugins keep exactly the gear they were given.
         if (reason == SpawnReason.CUSTOM || reason == SpawnReason.COMMAND) return;

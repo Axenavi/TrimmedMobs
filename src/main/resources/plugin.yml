@@ -5,7 +5,15 @@ api-version: '1.21.4'
 author: Axey
 description: Lets mobs spawn with armor trims on their armor
 website: https://github.com/Axenavi/TrimmedMobs
+commands:
+  trimmedmobs:
+    description: Reload the config
+    usage: /trimmedmobs reload
+    permission: trimmedmobs.reload
 permissions:
+  trimmedmobs.reload:
+    description: Reload the config
+    default: op
   trimmedmobs.update:
     description: Be told about new versions
     default: op

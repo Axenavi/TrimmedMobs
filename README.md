@@ -27,7 +27,7 @@ To build and test it yourself, run `mvn package`. The jar is created in `target`
 
 ## Configuration
 
-Edit `plugins/TrimmedMobs/config.yml`, then restart the server:
+Edit `plugins/TrimmedMobs/config.yml`, then run `/trimmedmobs reload`:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
@@ -37,6 +37,12 @@ Edit `plugins/TrimmedMobs/config.yml`, then restart the server:
 | `excluded-patterns` | none | Patterns that are never used, for example `[silence, ward]`. |
 | `excluded-materials` | none | Materials that are never used, for example `[netherite]`. |
 | `check-for-updates` | `true` | Looks for a newer version when the server starts. |
+
+## Command
+
+| Command | Permission | Default | What it does |
+| --- | --- | --- | --- |
+| `/trimmedmobs reload` | `trimmedmobs.reload` | Operators | Applies changes to `config.yml` without a restart. If the file has a mistake, the old settings stay. |
 
 ## Update notices
 

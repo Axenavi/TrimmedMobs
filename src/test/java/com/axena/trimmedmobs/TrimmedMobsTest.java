@@ -23,7 +23,9 @@ import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockito.MockedStatic;
 
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.EnumMap;
 import java.util.Map;
 
@@ -58,13 +60,17 @@ class TrimmedMobsTest {
     }
 
     private void enable(String config) {
+        withRegistries(() -> MockBukkit.loadWithConfig(TrimmedMobs.class,
+                new ByteArrayInputStream(("check-for-updates: false\n" + config).getBytes(StandardCharsets.UTF_8))));
+    }
+
+    private void withRegistries(Runnable action) {
         RegistryAccess access = spy(RegistryAccess.registryAccess());
         addKeys(access, RegistryKey.TRIM_PATTERN);
         addKeys(access, RegistryKey.TRIM_MATERIAL);
         try (MockedStatic<RegistryAccess> registries = mockStatic(RegistryAccess.class)) {
             registries.when(RegistryAccess::registryAccess).thenReturn(access);
-            MockBukkit.loadWithConfig(TrimmedMobs.class,
-                    new ByteArrayInputStream(("check-for-updates: false\n" + config).getBytes(StandardCharsets.UTF_8)));
+            action.run();
         }
     }
 
@@ -134,6 +140,21 @@ class TrimmedMobsTest {
         spawn(SpawnReason.SPAWNER);
         spawn(SpawnReason.TRIAL_SPAWNER);
         assertNull(trim(EquipmentSlot.HEAD));
+        spawn(SpawnReason.NATURAL);
+        assertNotNull(trim(EquipmentSlot.HEAD));
+    }
+
+    private void reload(String config) throws IOException {
+        var folder = server.getPluginManager().getPlugin("TrimmedMobs").getDataFolder().toPath();
+        Files.createDirectories(folder);
+        Files.writeString(folder.resolve("config.yml"), "check-for-updates: false\n" + config);
+        withRegistries(() -> server.dispatchCommand(server.getConsoleSender(), "trimmedmobs reload"));
+    }
+
+    @Test
+    void reloadAppliesNewSettings() throws IOException {
+        enable("trim-chance: 0.0");
+        reload("trim-chance: 1.0");
         spawn(SpawnReason.NATURAL);
         assertNotNull(trim(EquipmentSlot.HEAD));
     }
